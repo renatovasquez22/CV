@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renato Vásquez — Portafolio / CV</title>
+  <meta name="description" content="Portafolio y currículum de Renato Vásquez — Estudiante de Ingeniería Informática">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* === Paleta y variables mejoradas para contraste === */
+    :root{
+      --bg:#f3f6fb;
+      --card:#ffffff;
+      --muted:#475569; /* gris oscuro para buena legibilidad */
+      --accent:#1e40af; /* azul principal (más oscuro para contraste) */
+      --accent-2:#0ea5a4; /* teal secundario */
+      --text:#0b1220; /* texto principal muy oscuro */
+      --glass: rgba(11,18,32,0.06);
+      --glass-strong: rgba(11,18,32,0.12);
+      --shadow: rgba(2,6,23,0.08);
+      --base-font: 18px; /* aumentado para mayor legibilidad */
+    }
+    [data-theme="dark"]{
+      --bg:#051025;
+      --card:#062033;
+      --muted:#9fb3c8;
+      --accent:#60a5fa;
+      --accent-2:#2dd4bf;
+      --text:#e6eef8;
+      --glass: rgba(255,255,255,0.03);
+      --glass-strong: rgba(255,255,255,0.06);
+      --shadow: rgba(0,0,0,0.18);
+    }
+
+    *{box-sizing:border-box}
+    html{font-size:var(--base-font)}
+    body{margin:0;font-family:Inter, system-ui, -apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    a{color:var(--accent)}
+
+    /* NAV */
+    nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;background:var(--card);padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px var(--shadow);display:flex;gap:14px;align-items:center}
+    nav .logo{font-weight:700;color:var(--accent);letter-spacing:0.3px;font-size:1.05rem}
+    nav a{font-size:0.95rem;color:var(--muted);padding:8px 10px;border-radius:10px}
+    nav a:hover{color:var(--text);background:var(--glass)}
+    nav .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border:none;padding:9px 14px;border-radius:10px;font-weight:700}
+
+    /* HERO (full screen) */
+    header.hero{min-height:92vh;display:grid;place-items:center;padding:90px 20px 40px;position:relative;overflow:hidden}
+    .hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 460px;gap:40px;align-items:center}
+    @media (max-width:1000px){.hero-inner{grid-template-columns:1fr}}
+
+    .intro{padding:36px;border-radius:18px}
+    .eyebrow{display:inline-block;font-size:0.95rem;color:var(--accent);font-weight:700;margin-bottom:12px}
+    h1{font-size:3.0rem;margin:0 0 10px;line-height:1.02}
+    h1 .muted{color:var(--muted);font-weight:500;font-size:1.1rem}
+    p.lead{margin:14px 0 20px;color:var(--muted);max-width:60ch;font-size:1.05rem}
+
+    .hero-actions{display:flex;gap:12px;margin-top:18px}
+    .btn{display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border-radius:12px;font-weight:700;border:1px solid transparent;font-size:0.98rem}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+    .btn-ghost{background:transparent;border:1px solid var(--glass);color:var(--text)}
+
+    /* profile card right */
+    .card-profile{background:var(--card);border-radius:16px;padding:26px;box-shadow:0 22px 48px var(--shadow);display:flex;flex-direction:column;gap:12px}
+    .avatar{width:110px;height:110px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:36px}
+    .meta{display:flex;gap:14px;align-items:center}
+    .meta .name{font-weight:800;font-size:1.05rem}
+    .meta .role{color:var(--muted);font-size:0.98rem}
+
+    /* SECTIONS */
+    .section{max-width:1100px;margin:48px auto;padding:20px}
+    .section-inner{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    @media (max-width:900px){.section-inner{grid-template-columns:1fr}}
+
+    .panel{background:var(--card);padding:22px;border-radius:14px;box-shadow:0 12px 30px var(--shadow)}
+    .panel h3{margin:0 0 12px;color:var(--accent);font-size:1.15rem}
+    .muted-sm{color:var(--muted);font-size:1rem}
+
+    /* Skills (radial + bars) */
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:800px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
+    .skill-card{display:flex;flex-direction:column;align-items:center;padding:18px;border-radius:12px;background:linear-gradient(180deg,var(--glass),transparent);min-height:170px}
+    .radial{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) 0 0, #e6eef8 0 100%);position:relative}
+    .radial span{position:absolute;font-weight:800;color:var(--text);font-size:1.05rem}
+    [data-theme="dark"] .radial span{color:var(--text)}
+    .skill-label{margin-top:14px;font-weight:700;font-size:1.02rem}
+
+    /* Projects grid */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:1000px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.projects-grid{grid-template-columns:1fr}}
+    .project{position:relative;border-radius:12px;overflow:hidden;min-height:200px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+    .project::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,0.12),rgba(2,6,23,0.45));opacity:0.95}
+    .project h4{margin:0;color:white;position:relative;z-index:2;background:rgba(0,0,0,0.25);display:inline-block;padding:8px;border-radius:8px}
+    .project .meta{font-size:0.98rem;color:rgba(255,255,255,0.9);margin-top:8px;position:relative;z-index:2}
+
+    /* Timeline */
+    .timeline{position:relative;padding-left:22px}
+    .timeline::before{content:"";position:absolute;left:10px;top:0;width:4px;height:100%;background:linear-gradient(180deg,var(--accent),var(--accent-2));border-radius:6px}
+    .entry{position:relative;margin-bottom:26px;padding:14px 18px;border-radius:10px;background:var(--card);box-shadow:0 10px 30px var(--shadow)}
+    .entry::before{content:"";position:absolute;left:-20px;top:18px;width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--accent);z-index:2}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    @media (max-width:700px){.contact-grid{grid-template-columns:1fr}}
+    .contact-form input,.contact-form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--glass);background:transparent;color:var(--text);margin-bottom:10px;font-size:1rem}
+    .contact-form button{display:inline-block;padding:12px 16px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:800}
+
+    /* small utilities */
+    .small{font-size:0.95rem;color:var(--muted)}
+    .center{display:flex;justify-content:center}
+
+    /* animations */
+    .fade-up{opacity:0;transform:translateY(22px);transition:all 700ms cubic-bezier(.2,.9,.2,1)}
+    .in-view{opacity:1;transform:none}
+
+    /* footer */
+    footer{padding:26px;text-align:center;color:var(--muted);font-size:0.95rem}
+
+    /* === IMPRESIÓN: ajustar para que quepa en una página A4 === */
+    @media print{
+      @page { size: A4; margin: 12mm }
+      body{background:white;color:black;font-size:12px}
+      nav, .btn, .hero-actions, footer {display:none}
+      header.hero{min-height:auto;padding:0}
+      .hero-inner{grid-template-columns:1fr}
+      .card-profile, .panel, .project{box-shadow:none}
+      .section{margin:6px auto;padding:8px}
+      .skill-card{min-height:120px}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .radial{width:84px;height:84px}
+      h1{font-size:22px}
+      .muted-sm{font-size:11px}
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+  <nav>
+    <div class="logo">RenatoV</div>
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#contacto">Contacto</a>
+    <button class="cta" id="themeToggle" title="Alternar tema">Modo</button>
+  </nav>
+
+  <!-- HERO / INICIO -->
+  <header class="hero" id="inicio">
+    <div class="hero-inner">
+      <div class="intro">
+        <div class="eyebrow">Estudiante · Desarrollador · Analista</div>
+        <h1>Hola, soy <span style="color:var(--accent)">Renato Vásquez</span><br><span class="muted">Estudiante de Ingeniería Informática</span></h1>
+        <p class="lead">Me apasiona construir soluciones web y analizar datos para transformar ideas en productos reales. Actualmente trabajando en proyectos de voluntariado y dashboards interactivos.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+          <a class="btn btn-ghost" href="#contacto">Contacto</a>
+        </div>
+        <div style="margin-top:18px" class="small">Descarga mi CV: <a href="#" id="downloadCv">PDF / DOCX</a></div>
+      </div>
+
+      <aside class="card-profile">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="avatar">RV</div>
+          <div>
+            <div class="name">Renato Vásquez</div>
+            <div class="role small">Ingeniería Informática — Inacap </div>
+            <div class="small">📍 Santiago, Chile</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <div class="small">✉️ <a href="mailto:tu.email@ejemplo.com">renato.vasquez04@inacapmail.cl</a></div>
+          <div class="small">🔗 <a href="#">Aun en procesos</a></div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="small">Intereses</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+            <span class="small" style="background:var(--glass);padding:8px 10px;border-radius:10px">Voluntariado</span>
+            <span class="small" style="background:var(--glass);padding:8px 10px;border-radius:10px">Ciencia de datos</span>
+            <span class="small" style="background:var(--glass);padding:8px 10px;border-radius:10px">IA</span>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="center">
+          <a class="btn btn-primary" href="#contacto">Contactar</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- SOBRE MÍ -->
+  <section class="section" id="sobre">
+    <div class="section-inner">
+      <div class="panel fade-up">
+        <h3>Sobre mí</h3>
+        <p class="muted-sm">Soy estudiante de Ingeniería Informática con experiencia práctica en proyectos universitarios y prácticas profesionales. Disfruto del desarrollo frontend, creación de dashboards con Power BI y modelamiento básico de datos. Busco oportunidades para aprender y aportar a proyectos reales.</p>
+        <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+          <span class="tag" style="background:var(--glass-strong);color:var(--text);padding:8px 10px;border-radius:10px;font-weight:700">Proactivo</span>
+          <span class="tag" style="background:var(--glass-strong);color:var(--text);padding:8px 10px;border-radius:10px;font-weight:700">Trabajo en equipo</span>
+          <span class="tag" style="background:var(--glass-strong);color:var(--text);padding:8px 10px;border-radius:10px;font-weight:700">Aprendiz rápido</span>
+        </div>
+      </div>
+
+      <div class="panel fade-up" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><rect width='100%' height='100%' rx='18' fill='%231e40af'/><text x='50%' y='50%' font-size='96' text-anchor='middle' alignment-baseline='central' fill='white' font-family='Arial'>RV</text></svg>" alt="avatar" style="border-radius:12px;box-shadow:0 12px 36px var(--shadow)">
+        <div style="text-align:center">
+          <div style="font-weight:800;font-size:1.05rem">Renato Vásquez</div>
+          <div class="small muted-sm">Estudiante de Ingeniería Informática — Inacap</div>
+          <div style="margin-top:8px" class="small">Me interesa desarrollar soluciones accesibles, escalables y con impacto social.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section class="section" id="habilidades">
+    <h2 style="margin-left:20px">Habilidades</h2>
+    <div style="height:14px"></div>
+    <div class="skills-grid" style="max-width:1100px;margin:0 auto;padding:0 20px">
+      <div class="skill-card fade-up">
+        <div class="radial" data-percent="92"><span>92%</span></div>
+        <div class="skill-label">HTML / CSS / JS</div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="radial" data-percent="82"><span>82%</span></div>
+        <div class="skill-label">React</div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="radial" data-percent="78"><span>78%</span></div>
+        <div class="skill-label">Power BI</div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="radial" data-percent="74"><span>74%</span></div>
+        <div class="skill-label">SQL</div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="radial" data-percent="70"><span>70%</span></div>
+        <div class="skill-label">Python</div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="radial" data-percent="65"><span>65%</span></div>
+        <div class="skill-label">Git / GitHub</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="section" id="proyectos">
+    <div style="max-width:1100px;margin:0 auto;padding:0 20px">
+      <h2>Proyectos destacados</h2>
+      <div style="height:12px"></div>
+      <div class="projects-grid">
+        <div class="project" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'1200\' height=\'720\'><rect width=\'100%\' height=\'100%\' fill=\'%231e40af\'/><text x=\'50%\' y=\'50%\' font-size=\'48\' text-anchor=\'middle\' fill=\'white\'>Manito.cl</text></svg>');">
+          <h4>Manito.cl</h4>
+          <div class="meta">Plataforma web para conectar voluntarios con ONGs. Plan de negocio y prototipo.</div>
+        </div>
+        <div class="project" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'1200\' height=\'720\'><rect width=\'100%\' height=\'100%\' fill=\'%232563eb\'/><text x=\'50%\' y=\'50%\' font-size=\'48\' text-anchor=\'middle\' fill=\'white\'>Dashboards</text></svg>');">
+          <h4>Dashboards Northwind</h4>
+          <div class="meta">10 dashboards interactivos en Power BI para métricas comerciales.</div>
+        </div>
+        <div class="project" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'1200\' height=\'720\'><rect width=\'100%\' height=\'100%\' fill=\'%2306b6d4\'/><text x=\'50%\' y=\'50%\' font-size=\'48\' text-anchor=\'middle\' fill=\'white\'>App React</text></svg>');">
+          <h4>App React — peluqueria canina</h4>
+          <div class="meta">Aplicación responsiva con manejo de estado y persistencia local.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;text-align:center">
+        <a class="btn btn-ghost" href="#" onclick="openPortfolio()">Ver todos los proyectos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA / EDUCACION (Timeline) -->
+  <section class="section" id="experiencia">
+    <div style="max-width:1100px;margin:0 auto;padding:0 20px">
+      <h2>Experiencia y Educación</h2>
+      <div style="height:12px"></div>
+      <div class="timeline">
+        <div class="entry fade-up">
+          <strong>2025 — Presente</strong>
+          <div class="small muted-sm">Fundador — Manito.cl</div>
+          <p>Diseño del producto, análisis financiero y coordinación del equipo; auditoría de software.</p>
+        </div>
+        <div class="entry fade-up">
+          <strong>2024</strong>
+          <div class="small muted-sm">Desarrollador de web peluqueria canina</div>
+          <p>Desarrollo frontend en React, integración de APIs y mejoras de UX.</p>
+        </div>
+        <div class="entry fade-up">
+          <strong>2023</strong>
+          <div class="small muted-sm">Certificados — Inacap</div>
+          <p>Certificados obtenidos: Arquitectura Cloud - Desarrollador Full Stack - Desarrollador de aplicaciones basicas - Diselo y Gestion de bases de datos - Diseño agil de sistemas - Soporte computacional</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section" id="contacto">
+    <div style="max-width:1100px;margin:0 auto;padding:0 20px">
+      <h2>Contacto</h2>
+      <div style="height:12px"></div>
+      <div class="contact-grid">
+        <div class="panel contact-form">
+          <form onsubmit="return sendMail(event)">
+            <input type="text" id="name" placeholder="Tu nombre" required>
+            <input type="email" id="email" placeholder="Tu correo" required>
+            <textarea id="message" rows="5" placeholder="Mensaje" required></textarea>
+            <button type="submit">Enviar mensaje</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Redes</h3>
+          <p class="small">Puedes contactarme o ver mis proyectos en:</p>
+          <ul>
+            <li>LinkedIn: <a href="#"> (Aun por crear) </a></li>
+            <li>GitHub: <a href="#">github.com/tu-usuario</a></li>
+            <li>Email: <a href="mailto:tu.email@ejemplo.com">renato.vasquez04@inacapmail.cl</a></li>
+          </ul>
+          <div style="margin-top:18px">
+            <h3>Disponibilidad</h3>
+            <p class="muted-sm">Búsqueda de prácticas y proyectos part-time. Disponible para comenzar: Inmediato.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    2025 — Renato Vásquez · Estudiante de Ingeniería Informática
+  </footer>
+
+  <script>
+    // Smooth scroll for nav links
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // Theme toggle with accessible label
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', ()=>{
+      const root = document.body;
+      const current = root.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      themeToggle.textContent = next === 'light' ? 'Modo' : 'Claro';
+    });
+
+    // IntersectionObserver for fade-up effects
+    const faders = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.15});
+    faders.forEach(f=>io.observe(f));
+
+    // Radial skill fill (conic gradient) with improved contrast on text
+    document.querySelectorAll('.radial').forEach(r=>{
+      const pct = parseInt(r.getAttribute('data-percent')||'0');
+      const deg = Math.round(pct*3.6);
+      r.style.background = `conic-gradient(var(--accent) 0 ${deg}deg, rgba(200,210,222,0.35) ${deg}deg 360deg)`;
+      const span = r.querySelector('span');
+      if(span){
+        span.style.color = getComputedStyle(document.body).getPropertyValue('--text');
+      }
+    });
+
+    // Projects: simple modal (placeholder)
+    function openPortfolio(){
+      alert('Aquí se habriria una pagina con todos los proyectos con sus detalles.');
+    }
+
+    // Contact: open default mail client as fallback
+    function sendMail(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      const subject = encodeURIComponent('Contacto desde portafolio: ' + name);
+      const body = encodeURIComponent(message + '\n\n---\n' + name + '\n' + email);
+      window.location.href = `mailto:tu.email@ejemplo.com?subject=${subject}&body=${body}`;
+      return false;
+    }
+
+    // Download CV - placeholder behavior
+    document.getElementById('downloadCv').addEventListener('click', (e)=>{
+      e.preventDefault();
+      alert('Se descargo correctamente');
+    });
+  </script>
+</body>
+</html>
